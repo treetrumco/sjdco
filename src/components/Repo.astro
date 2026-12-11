@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import styles from "./Repo.module.css";
+
+interface Props {
+    repo: CollectionEntry<"repos">;
+}
+
+const { name, description, url, stars } = Astro.props.repo.data;
+const starCount = new Intl.NumberFormat("en", { notation: "compact" }).format(stars);
+---
+
+<a class={styles.repo} href={url} target="_blank" rel="noopener">
+    <div class={styles.header}>
+        <h3 class={styles.name}>{name}</h3>
+        {stars > 0 && (
+            <span class={styles.stars}>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" role="img">
+                    <title>Stars</title>
+                    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+                </svg>
+                {starCount}
+            </span>
+        )}
+    </div>
+    {description && <p class={styles.description}>{description}</p>}
+</a>

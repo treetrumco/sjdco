@@ -49,6 +49,8 @@ jobs:
 
             - if: env.CLOSED == 'false'
               run: pnpm build
+              env:
+                  GITHUB_TOKEN: ${{ github.token }} # pinned repos
 
             - name: Deploy preview
               if: env.CLOSED == 'false'

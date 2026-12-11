@@ -4,13 +4,13 @@ export const siteDescription = "Passionate and experienced web developer from Sy
 
 export const profile = {
     name: "Sam Davis",
-    subtitle: "Web & iOS Developer",
-    byline: ["Passionate developer", "from Sydney, Australia"],
+    subtitle: "Sydney based software engineer",
 };
 
 // Which home page sections are shown.
 export const features = {
     projects: true,
+    repos: true,
     jobs: false,
     skills: false,
 };

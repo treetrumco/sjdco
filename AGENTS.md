@@ -6,7 +6,8 @@ Guide for coding agents in `sjdco`, the personal website at www.sjd.co.
 
 - Astro, fully static output (`output: "static"`), TypeScript strict.
 - Plain CSS: CSS modules (`*.module.css`) next to each component, plus `src/styles/global.css` for the reset, design tokens and light/dark themes. No Tailwind.
-- Content is in the repo, not a CMS: `src/data/site.ts`, `src/content/intro.md`, and the `projects` and `jobs` content collections (`src/content.config.ts`).
+- Content is in the repo, not a CMS: `src/data/site.ts` and the `projects` and `jobs` content collections (`src/content.config.ts`).
+- Pinned GitHub repos (`repos` collection) are fetched at build time and need `GITHUB_TOKEN`; without it the section is skipped. Locally: `GITHUB_TOKEN=$(gh auth token) pnpm dev`.
 - pnpm (pinned in `package.json`); Node from `.node-version`.
 - oxlint (type-aware) and oxfmt.
 - Deployed as an assets-only Cloudflare Worker (`wrangler.jsonc`). No server code.

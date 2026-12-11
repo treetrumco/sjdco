@@ -1,3 +1,27 @@
+.card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-fg-10);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-card-bg);
+    box-shadow: inset 0 1px 0 var(--color-highlight);
+    backdrop-filter: blur(12px);
+}
+
+/* Blurred copy of the icon behind it, for a glow in its own colours */
+.iconWrap {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+
+.iconGlow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: blur(12px) saturate(1.3);
+    opacity: calc(var(--glow-strength) * 0.6);
+}
+
 .icon {
     border-radius: var(--radius-xl);
     box-shadow:
@@ -11,14 +35,24 @@
     gap: 0.5rem;
 }
 
+/* Continuous (iOS-style) corners where supported; squircles need a larger radius to match */
+@supports (corner-shape: squircle) {
+    .card,
+    .icon,
+    .iconGlow {
+        corner-shape: squircle;
+    }
+
+    .card {
+        border-radius: 2rem;
+    }
+
+    .icon,
+    .iconGlow {
+        border-radius: 1.25rem;
+    }
+}
+
 a.titleLink:hover {
     color: var(--color-purple);
-}
-
-.arrow {
-    transition: transform var(--transition);
-}
-
-.titleLink:hover .arrow {
-    transform: translate(2px, -2px);
 }

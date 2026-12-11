@@ -3,9 +3,9 @@ import { getCollection } from "astro:content";
 import entry from "@/components/Entry.module.css";
 import Job from "@/components/Job.astro";
 import Project from "@/components/Project.astro";
+import Repo from "@/components/Repo.astro";
 import SocialIcons from "@/components/SocialIcons.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { Content as Intro } from "@/content/intro.md";
 import { features, profile, skills } from "@/data/site";
 import Layout from "@/layouts/Layout.astro";
 import styles from "./index.module.css";
@@ -14,6 +14,7 @@ const byOrder = (a: { data: { order: number } }, b: { data: { order: number } })
     a.data.order - b.data.order;
 const projects = (await getCollection("projects")).toSorted(byOrder);
 const jobs = (await getCollection("jobs")).toSorted(byOrder);
+const repos = (await getCollection("repos")).toSorted(byOrder);
 ---
 
 <Layout path="/">
@@ -22,21 +23,22 @@ const jobs = (await getCollection("jobs")).toSorted(byOrder);
         <aside class={styles.sidebar}>
             <h1 class={styles.name}>{profile.name}</h1>
             <p class={styles.subtitle}>{profile.subtitle}</p>
-            <p class={styles.byline}>
-                {profile.byline.map((line, i) => (i > 0 ? [<br />, line] : line))}
-            </p>
             <SocialIcons />
         </aside>
         <main class={styles.main}>
-            <div class:list={[styles.intro, "prose"]}>
-                <Intro />
-            </div>
             {features.projects && projects.length > 0 && (
+                <section class={styles.section} aria-label="Projects">
+                    {projects.map((project) => (
+                        <Project project={project} />
+                    ))}
+                </section>
+            )}
+            {features.repos && repos.length > 0 && (
                 <section class={styles.section}>
-                    <h2 class={styles.sectionTitle}>Projects</h2>
-                    <div class={styles.sectionBody}>
-                        {projects.map((project) => (
-                            <Project project={project} />
+                    <h2 class={styles.sectionTitle}>Open source</h2>
+                    <div class:list={[styles.sectionBody, styles.repos]}>
+                        {repos.map((repo) => (
+                            <Repo repo={repo} />
                         ))}
                     </div>
                 </section>
