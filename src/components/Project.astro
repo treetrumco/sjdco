@@ -27,6 +27,8 @@ const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
                     width={70}
                     height={70}
                     densities={[1, 2]}
+                    loading="eager"
+                    fetchpriority="high"
                     alt=""
                 />
             </Link>
