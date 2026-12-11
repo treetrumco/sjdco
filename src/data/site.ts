@@ -1,0 +1,37 @@
+export const siteUrl = "https://www.sjd.co";
+export const siteTitle = "Sam Davis - Web Developer";
+export const siteDescription = "Passionate and experienced web developer from Sydney, Australia";
+
+export const profile = {
+    name: "Sam Davis",
+    subtitle: "Web & iOS Developer",
+    byline: ["Passionate developer", "from Sydney, Australia"],
+};
+
+// Which home page sections are shown.
+export const features = {
+    projects: true,
+    jobs: false,
+    skills: false,
+};
+
+export const skills: { category: string; content: string }[] = [
+    {
+        category: "Languages",
+        content: "HTML, CSS, JavaScript/TypeScript, Flow, Java, Kotlin, PHP, Swift",
+    },
+    {
+        category: "Frameworks",
+        content:
+            "React, React Native, Webpack, Parcel, Node/NPM, NextJS, Jest, Enzyme, React Testing Library, Cypress, Graphql (Apollo & Relay), Styled Components, Tailwind, Spring, Gradle, WordPress, SwiftUI",
+    },
+    {
+        category: "Development tooling",
+        content:
+            "Git (Github & BitBucket), unit and integration testing, visual regression testing, AWS, Docker, CI/CD (Bitbucket pipelines & Github actions)",
+    },
+    {
+        category: "Design tooling",
+        content: "Figma, Adobe Creative Suite, Sketch",
+    },
+];

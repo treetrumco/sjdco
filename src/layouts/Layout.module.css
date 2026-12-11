@@ -1,0 +1,23 @@
+/* Fixed copy of the gradient so it stays put behind scrolling content */
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100lvh;
+    background-image: var(--bg-gradient);
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+}
+
+@media (width >= 40rem) {
+    .content {
+        font-size: var(--text-base);
+    }
+}

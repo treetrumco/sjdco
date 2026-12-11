@@ -1,0 +1,20 @@
+.list {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.link {
+    display: block;
+    width: 1.25rem;
+    fill: currentColor;
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+.link:hover {
+    color: var(--color-purple);
+    transform: translateY(-0.125rem);
+}

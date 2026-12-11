@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import entry from "./Entry.module.css";
+import styles from "./Job.module.css";
+import Tags from "./Tags.astro";
+
+interface Props {
+    job: CollectionEntry<"jobs">;
+}
+
+const { job } = Astro.props;
+const { company, years, positions, tags } = job.data;
+const { Content } = await render(job);
+const hasBody = job.body?.trim();
+---
+
+<div class={entry.entry}>
+    <div class:list={[entry.aside, styles.years]}>{years}</div>
+    <div class={entry.details}>
+        <h3 class:list={[entry.title, entry.titleLarge]}>
+            {company} <span class={styles.yearsInline}>({years})</span>
+        </h3>
+        <div class={entry.labels}>
+            {positions.map((position, i) => (
+                <p class:list={[entry.label, i > 0 && entry.labelPast]}>{position}</p>
+            ))}
+        </div>
+        {hasBody && (
+            <div class:list={[entry.body, "prose"]}>
+                <Content />
+            </div>
+        )}
+        <Tags tags={tags} />
+    </div>
+</div>

@@ -1,0 +1,50 @@
+---
+import { Font } from "astro:assets";
+import "@/styles/global.css";
+import { siteDescription, siteTitle, siteUrl } from "@/data/site";
+import styles from "./Layout.module.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    // Site-relative path for the canonical URL; omit for pages that shouldn't have one.
+    path?: string;
+    noindex?: boolean;
+}
+
+const { title = siteTitle, description = siteDescription, path, noindex = false } = Astro.props;
+const canonical = path === undefined ? undefined : new URL(path, siteUrl).href;
+---
+
+<html lang="en" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
+        {canonical && <link rel="canonical" href={canonical} />}
+        <meta name="theme-color" content="#1A0033" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="180x180" />
+        <link rel="apple-touch-icon" href="/icon.png" />
+        <Font cssVariable="--font-inter" preload />
+        <script is:inline>
+            // Before first paint, to avoid a flash of the wrong theme. Same key as the old site.
+            try {
+                if (localStorage.getItem("theme") === "light") {
+                    document.documentElement.classList.remove("dark");
+                    document
+                        .querySelector('meta[name="theme-color"]')
+                        .setAttribute("content", "#FFFFFF");
+                }
+            } catch {}
+        </script>
+    </head>
+    <body>
+        <div class={styles.backdrop}></div>
+        <div class={styles.content}>
+            <slot />
+        </div>
+    </body>
+</html>

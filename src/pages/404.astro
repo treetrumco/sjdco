@@ -1,0 +1,14 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import styles from "./404.module.css";
+---
+
+<Layout title="Page not found" noindex>
+    <main class={styles.page}>
+        <h1 class={styles.title}>Page not found</h1>
+        <p class={styles.text}>This page could not be found.</p>
+        <a href="/" class={styles.link}>
+            Back to home
+        </a>
+    </main>
+</Layout>

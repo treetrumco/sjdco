@@ -1,0 +1,33 @@
+.toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+}
+
+@media (width >= 40rem) {
+    .toggle {
+        position: fixed;
+    }
+}
+
+.icon {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: var(--color-purple);
+    transition:
+        transform 200ms,
+        opacity 200ms;
+}
+
+/* Show the moon in light mode and the sun in dark mode */
+:global(.dark) .moon,
+:root:not(:global(.dark)) .sun {
+    transform: scale(0);
+    opacity: 0;
+}

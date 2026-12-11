@@ -1,0 +1,103 @@
+name: Preview
+
+# A Worker Preview per pull request (`wrangler preview`, which never touches production),
+# deleted again when the PR is merged or closed.
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, closed]
+
+concurrency:
+    group: preview-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+env:
+    PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+    PR_NUMBER: ${{ github.event.pull_request.number }}
+    HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    CLOSED: ${{ github.event.action == 'closed' }}
+
+jobs:
+    preview:
+        # Secrets aren't available to fork or Dependabot PRs.
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write # preview URL comment
+        env:
+            WORKERS_CLOUDFLARE_API_TOKEN: ${{ secrets.WORKERS_CLOUDFLARE_API_TOKEN }}
+        steps:
+            # A merged PR's merge ref may be gone, and deleting only needs the config.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ github.event.action == 'closed' && github.event.pull_request.base.ref || '' }}
+
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .node-version
+
+            # wrangler reads CLOUDFLARE_API_TOKEN.
+            - name: Use the Workers deploy token
+              run: echo "CLOUDFLARE_API_TOKEN=$WORKERS_CLOUDFLARE_API_TOKEN" >> "$GITHUB_ENV"
+
+            - run: pnpm install --frozen-lockfile
+
+            # Open PRs: deploy and comment the URL
+
+            - if: env.CLOSED == 'false'
+              run: pnpm build
+
+            - name: Deploy preview
+              if: env.CLOSED == 'false'
+              id: deploy
+              env:
+                  WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+              run: |
+                  pnpm exec wrangler preview --name "$PREVIEW_NAME" \
+                    --tag "${HEAD_SHA:0:7}" --message "PR #$PR_NUMBER (${HEAD_SHA:0:7})"
+                  url=$(jq -r 'select(.type == "preview") | .preview_urls[0] // empty' "$WRANGLER_OUTPUT_FILE_PATH")
+                  if [ -z "$url" ]; then
+                    echo "::error::wrangler didn't report a preview URL"
+                    exit 1
+                  fi
+                  echo "url=$url" >> "$GITHUB_OUTPUT"
+                  echo "time=$(TZ=Australia/Sydney date '+%-d %b %Y, %H:%M %Z')" >> "$GITHUB_OUTPUT"
+                  echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Comment preview URL
+              if: env.CLOSED == 'false'
+              uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+              with:
+                  header: preview
+                  message: |
+                      **Preview:** ${{ steps.deploy.outputs.url }}
+
+                      Built from ${{ github.event.pull_request.head.sha }} at ${{ steps.deploy.outputs.time }}.
+
+            # Merged or closed PRs: delete the preview
+
+            - name: Delete preview
+              if: env.CLOSED == 'true'
+              id: delete
+              run: |
+                  if output=$(pnpm exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation 2>&1); then
+                    echo "$output"
+                  elif grep -qiE "not found|10025" <<< "$output"; then
+                    echo "Preview $PREVIEW_NAME doesn't exist; nothing to delete."
+                  else
+                    echo "$output"
+                    exit 1
+                  fi
+                  echo "time=$(TZ=Australia/Sydney date '+%-d %b %Y, %H:%M %Z')" >> "$GITHUB_OUTPUT"
+
+            - name: Update PR comment
+              if: env.CLOSED == 'true'
+              uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+              with:
+                  header: preview
+                  only_update: true
+                  message: |
+                      **Preview:** deleted at ${{ steps.delete.outputs.time }}, when this PR was ${{ github.event.pull_request.merged && 'merged' || 'closed' }}.

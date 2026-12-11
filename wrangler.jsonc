@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sjdco",
+  // Not secret; same account as treetrumco/cloudflare.
+  "account_id": "c4acf63834534ca31bb104ee9dd81e9d",
+  "compatibility_date": "2026-12-01",
+  // Assets-only Worker: no script, so every request is a free static asset request.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  // Worker Previews for pull requests (.github/workflows/preview.yml). Empty: previews
+  // inherit the top-level assets config.
+  "previews": {},
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+}

@@ -1,26 +1,25 @@
-# SJD.co 2024
+# sjd.co
 
-### Tech stack
+My personal website, [www.sjd.co](https://www.sjd.co). A static [Astro](https://astro.build/) site deployed as an assets-only Cloudflare Worker.
 
--   [NextJS](https://nextjs.org/)
--   [PayloadCMS](https://payloadcms.com/)
+## Run locally
 
-### Infrastructure
+- `pnpm install`
+- `pnpm dev`, then open http://localhost:4321
 
--   [Vercel](https://vercel.com/) (Hosts the NextJS/Payload apps)
--   [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (Hosts the PayloadCMS database)
+To preview it as Cloudflare serves it: `pnpm build && pnpm preview` (http://localhost:8787).
 
-### Run locally
+## Editing content
 
--   `pnpm install`
--   `pnpm run dev`
--   Open [http://localhost:3001](http://localhost:3000) for the NextJS frontend
--   Open [http://localhost:3001](http://localhost:3000/admin) for the Payload admin UI
+There's no CMS; content lives in the repo:
 
-##### Generate typescript definitions
+- `src/data/site.ts`: name, subtitle, byline, technical skills, and which home page sections are shown
+- `src/content/intro.md`: the intro paragraphs
+- `src/content/projects/*.md` and `src/content/jobs/*.md`: one file per project or job, sorted by `order`
+- `public/_redirects`: short links (`/leatherbound`)
 
--   `pnpm run payload generate:types` in root directory after making changes to Collections/Globals in PayloadCMS
+## Deployment
 
-### Deployment
+Pushes to `main` deploy to Cloudflare Workers. Each pull request gets a Worker Preview, with its URL in a PR comment.
 
--   This repo is hosted on Vercel (and deploys automatically from `main`)
+The 2024 Next.js + Payload version of the site is tagged `v2024`.

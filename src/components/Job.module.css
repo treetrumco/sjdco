@@ -1,0 +1,18 @@
+.years {
+    display: none;
+}
+
+.yearsInline {
+    color: var(--color-fg-50);
+}
+
+@media (width >= 40rem) {
+    .years {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    .yearsInline {
+        display: none;
+    }
+}
