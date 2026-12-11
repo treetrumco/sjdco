@@ -48,7 +48,7 @@
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
     "@types/escape-html": "^1.0.4",
     "@types/node": "^20.14.5",
-    "@types/react": "npm:types-react@19.0.0-beta.2",
+    "@types/react": "npm:types-react@19.0.0-rc.1",
     "@types/react-dom": "npm:types-react-dom@19.0.0-beta.2",
     "autoprefixer": "^10.4.19",
     "cross-env": "^7.0.3",
@@ -62,12 +62,12 @@
   },
   "pnpm": {
     "overrides": {
-      "@types/react": "npm:types-react@19.0.0-beta.2",
+      "@types/react": "npm:types-react@19.0.0-rc.1",
       "@types/react-dom": "npm:types-react-dom@19.0.0-beta.2"
     }
   },
   "overrides": {
-    "@types/react": "npm:types-react@19.0.0-beta.2",
+    "@types/react": "npm:types-react@19.0.0-rc.1",
     "@types/react-dom": "npm:types-react-dom@19.0.0-beta.2"
   }
 }
