@@ -24,8 +24,8 @@
     "@astrojs/check": "0.9.12",
     "@astrojs/compiler-rs": "0.6.0",
     "@types/node": "26.6.11",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "6.0.3",
     "wrangler": "4.172.1"
