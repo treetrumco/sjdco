@@ -1,7 +1,7 @@
 ---
 title: Leatherbound
 subtitle: Book tracking app for iOS/Mac
-url: https://leatherbound.sjd.co/
+url: https://www.leatherbound.org/
 icon: ../../assets/leatherbound-icon.png
 tags: [SwiftUI, MongoDB Realm, Leatherbound]
 order: 1

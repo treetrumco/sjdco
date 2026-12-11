@@ -16,7 +16,7 @@ There's no CMS; content lives in the repo:
 - `src/data/site.ts`: name, subtitle, byline, technical skills, and which home page sections are shown
 - `src/content/intro.md`: the intro paragraphs
 - `src/content/projects/*.md` and `src/content/jobs/*.md`: one file per project or job, sorted by `order`
-- `public/_redirects`: short links (`/sweather`, `/leatherbound`)
+- `public/_redirects`: short links (`/leatherbound`)
 
 ## Deployment
 
