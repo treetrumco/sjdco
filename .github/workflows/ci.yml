@@ -23,3 +23,5 @@ jobs:
             - run: pnpm format:check
             - run: pnpm check
             - run: pnpm build
+              env:
+                  GITHUB_TOKEN: ${{ github.token }} # pinned repos

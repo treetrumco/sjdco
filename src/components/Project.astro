@@ -4,28 +4,41 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import entry from "./Entry.module.css";
 import styles from "./Project.module.css";
-import Tags from "./Tags.astro";
 
 interface Props {
     project: CollectionEntry<"projects">;
 }
 
 const { project } = Astro.props;
-const { title, subtitle, url, icon, tags } = project.data;
+const { title, url, icon } = project.data;
 const { Content } = await render(project);
 const Link = url ? "a" : "span";
 const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
 ---
 
-<div class={entry.entry}>
+<div class:list={[entry.entry, styles.card]}>
     <div class={entry.aside}>
         {icon && (
-            <Link {...linkProps} aria-label={url ? `View ${title}` : undefined}>
+            <Link
+                class={styles.iconWrap}
+                {...linkProps}
+                aria-label={url ? `View ${title}` : undefined}
+            >
+                <Image
+                    class:list={[styles.icon, styles.iconGlow]}
+                    src={icon}
+                    width={56}
+                    height={56}
+                    densities={[1, 2]}
+                    loading="eager"
+                    alt=""
+                    aria-hidden="true"
+                />
                 <Image
                     class={styles.icon}
                     src={icon}
-                    width={70}
-                    height={70}
+                    width={56}
+                    height={56}
                     densities={[1, 2]}
                     loading="eager"
                     fetchpriority="high"
@@ -40,7 +53,6 @@ const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
                 <span>{title}</span>
                 {url && (
                     <svg
-                        class={styles.arrow}
                         width="16"
                         height="16"
                         viewBox="0 -960 960 960"
@@ -52,12 +64,8 @@ const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
                 )}
             </Link>
         </h3>
-        <div class={entry.labels}>
-            <p class={entry.label}>{subtitle}</p>
-        </div>
         <div class:list={[entry.body, "prose"]}>
             <Content />
         </div>
-        <Tags tags={tags} />
     </div>
 </div>

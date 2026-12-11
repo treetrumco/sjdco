@@ -5,7 +5,32 @@
     left: 0;
     width: 100vw;
     height: 100lvh;
+    overflow: hidden;
     background-image: var(--bg-gradient);
+}
+
+/* Soft coloured light near the top */
+.backdrop::before,
+.backdrop::after {
+    content: "";
+    position: absolute;
+    width: 40rem;
+    height: 28rem;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+}
+
+.backdrop::before {
+    top: -14rem;
+    left: calc(50% - 30rem);
+    background-color: var(--color-purple-glow);
+}
+
+.backdrop::after {
+    top: -12rem;
+    left: calc(50% - 8rem);
+    background-color: var(--color-pink-glow);
 }
 
 .content {

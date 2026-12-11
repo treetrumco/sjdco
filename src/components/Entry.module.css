@@ -1,4 +1,4 @@
-/* Shared layout for a project, job or skill row: a fixed-width aside and the details. */
+/* Shared layout for a project, job or skill: the aside stacked above the details. */
 
 .entry {
     margin-top: 2rem;
@@ -9,8 +9,6 @@
 }
 
 .aside {
-    flex-shrink: 0;
-    width: 150px;
     margin-bottom: 1rem;
     font-size: var(--text-base);
 }
@@ -24,6 +22,7 @@
     margin-bottom: 0.25rem;
     font-size: var(--text-base);
     line-height: 1.5rem;
+    font-weight: 600;
 }
 
 .labels {
@@ -36,7 +35,6 @@
     font-size: var(--text-xs);
     line-height: var(--text-xs-leading);
     font-weight: 600;
-    text-transform: uppercase;
 }
 
 .label:first-child {
@@ -50,20 +48,13 @@
 
 .body {
     margin-top: 0.5rem;
-    color: var(--color-fg-50);
+    color: var(--color-fg);
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
 }
 
-@media (width >= 40rem) {
-    .entry {
-        display: flex;
-    }
-}
-
 @media (width >= 48rem) {
     .aside {
-        width: 200px;
         font-size: var(--text-lg);
     }
 
