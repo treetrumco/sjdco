@@ -28,6 +28,6 @@
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "6.0.3",
-    "wrangler": "4.171.0"
+    "wrangler": "4.172.1"
   }
 }
