@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/compiler-rs": "0.6.0",
     "@types/node": "26.6.11",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
