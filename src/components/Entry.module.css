@@ -1,0 +1,75 @@
+/* Shared layout for a project, job or skill row: a fixed-width aside and the details. */
+
+.entry {
+    margin-top: 2rem;
+}
+
+.entry:first-child {
+    margin-top: 0;
+}
+
+.aside {
+    flex-shrink: 0;
+    width: 150px;
+    margin-bottom: 1rem;
+    font-size: var(--text-base);
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-base);
+    line-height: 1.5rem;
+}
+
+.labels {
+    margin-top: 0.25rem;
+}
+
+.label {
+    margin-top: 0.5rem;
+    color: var(--color-fg-70);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-leading);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.label:first-child {
+    margin-top: 0;
+}
+
+.labelPast {
+    color: var(--color-fg-30);
+    text-decoration: line-through;
+}
+
+.body {
+    margin-top: 0.5rem;
+    color: var(--color-fg-50);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+@media (width >= 40rem) {
+    .entry {
+        display: flex;
+    }
+}
+
+@media (width >= 48rem) {
+    .aside {
+        width: 200px;
+        font-size: var(--text-lg);
+    }
+
+    /* Jobs and skills; project titles stay base size */
+    .titleLarge {
+        font-size: var(--text-lg);
+        line-height: var(--text-lg-leading);
+    }
+}

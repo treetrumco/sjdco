@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 4,
+  "printWidth": 100,
+  "astro": true,
+  "sortImports": {
+    "groups": ["builtin", "external", "internal", ["parent", "sibling", "index"]],
+    "internalPattern": ["@/"],
+    "newlinesBetween": false
+  },
+  "sortPackageJson": false,
+  "ignorePatterns": ["public", "pnpm-lock.yaml", "dist", ".astro", ".wrangler", "node_modules"],
+  "overrides": [
+    {
+      "files": ["*.json", "*.jsonc", "*rc"],
+      "options": {
+        "tabWidth": 2
+      }
+    }
+  ]
+}

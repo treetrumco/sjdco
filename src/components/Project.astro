@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import entry from "./Entry.module.css";
+import styles from "./Project.module.css";
+import Tags from "./Tags.astro";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, subtitle, url, icon, tags } = project.data;
+const { Content } = await render(project);
+const Link = url ? "a" : "span";
+const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
+---
+
+<div class={entry.entry}>
+    <div class={entry.aside}>
+        {icon && (
+            <Link {...linkProps} aria-label={url ? `View ${title}` : undefined}>
+                <Image
+                    class={styles.icon}
+                    src={icon}
+                    width={70}
+                    height={70}
+                    densities={[1, 2]}
+                    alt=""
+                />
+            </Link>
+        )}
+    </div>
+    <div class={entry.details}>
+        <h3 class={entry.title}>
+            <Link class={styles.titleLink} {...linkProps}>
+                <span>{title}</span>
+                {url && (
+                    <svg
+                        class={styles.arrow}
+                        width="16"
+                        height="16"
+                        viewBox="0 -960 960 960"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
+                    </svg>
+                )}
+            </Link>
+        </h3>
+        <div class={entry.labels}>
+            <p class={entry.label}>{subtitle}</p>
+        </div>
+        <div class:list={[entry.body, "prose"]}>
+            <Content />
+        </div>
+        <Tags tags={tags} />
+    </div>
+</div>
