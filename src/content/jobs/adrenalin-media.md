@@ -1,7 +1,10 @@
 ---
 company: Adrenalin Media
 years: 2018 — 2020
-positions: [Senior UI Developer, UI Developer]
-tags: [JavaScript, Twig, React, React Native, GSAP, PHP, WordPress]
+roles:
+    - title: Senior UI Developer
+      years: 2019 — 2020
+    - title: UI Developer
+      years: 2018 — 2019
 order: 3
 ---

@@ -2,8 +2,33 @@
     display: none;
 }
 
-.yearsInline {
+/* Roles within one company, for promotions */
+.roles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    font-size: var(--text-sm);
+    line-height: 1.5rem;
+}
+
+.roleTitle {
+    color: var(--color-fg-70);
+}
+
+.role:first-child .roleTitle {
+    color: var(--color-fg);
+}
+
+.roleYears {
     color: var(--color-fg-50);
+    font-size: var(--text-xs);
 }
 
 @media (width >= 40rem) {
@@ -14,5 +39,62 @@
 
     .yearsInline {
         display: none;
+    }
+}
+
+/* Timeline: a dot per job, joined by a line to the next */
+.job {
+    --dot-size: 0.625rem;
+    /* Centre of the first text line: the inline title on mobile, the years above it on wider screens */
+    --dot-centre: 0.75rem;
+
+    position: relative;
+    padding-left: 1.75rem;
+}
+
+.job::before,
+.job::after {
+    content: "";
+    position: absolute;
+}
+
+.job::after {
+    top: calc(var(--dot-centre) - var(--dot-size) / 2);
+    left: 0;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border: 2px solid var(--color-fg-30);
+    border-radius: 50%;
+    background-color: var(--color-bg);
+}
+
+/* Current job */
+.job:first-child::after {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+}
+
+.job::before {
+    top: var(--dot-centre);
+    left: calc(var(--dot-size) / 2 - 1px);
+    width: 2px;
+    /* Through the gap to the next entry's dot */
+    height: calc(100% + 2rem);
+    background-color: var(--color-fg-10);
+}
+
+.job:last-child::before {
+    display: none;
+}
+
+@media (width >= 40rem) {
+    .job {
+        --dot-centre: 0.8125rem;
+    }
+}
+
+@media (width >= 48rem) {
+    .job {
+        --dot-centre: 0.9rem;
     }
 }
