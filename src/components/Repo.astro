@@ -10,9 +10,13 @@ const { name, description, url, stars } = Astro.props.repo.data;
 const starCount = new Intl.NumberFormat("en", { notation: "compact" }).format(stars);
 ---
 
-<a class={styles.repo} href={url} target="_blank" rel="noopener">
+<div class={styles.repo}>
     <div class={styles.header}>
-        <h3 class={styles.name}>{name}</h3>
+        <h3 class={styles.name}>
+            <a class={styles.link} href={url} target="_blank" rel="noopener">
+                {name}
+            </a>
+        </h3>
         {stars > 0 && (
             <span class={styles.stars}>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" role="img">
@@ -24,4 +28,4 @@ const starCount = new Intl.NumberFormat("en", { notation: "compact" }).format(st
         )}
     </div>
     {description && <p class={styles.description}>{description}</p>}
-</a>
+</div>

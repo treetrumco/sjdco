@@ -19,9 +19,8 @@ const jobs = defineCollection({
     schema: z.object({
         company: z.string(),
         years: z.string(),
-        // Current position first; earlier ones are shown struck through.
-        positions: z.array(z.string()).min(1),
-        tags: z.array(z.string()).default([]),
+        // Newest first. Role years default to the job's years.
+        roles: z.array(z.object({ title: z.string(), years: z.string().optional() })).min(1),
         order: z.number(),
     }),
 });

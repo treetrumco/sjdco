@@ -25,25 +25,12 @@
     font-weight: 600;
 }
 
-.labels {
-    margin-top: 0.25rem;
-}
-
 .label {
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
     color: var(--color-fg-70);
     font-size: var(--text-xs);
     line-height: var(--text-xs-leading);
     font-weight: 600;
-}
-
-.label:first-child {
-    margin-top: 0;
-}
-
-.labelPast {
-    color: var(--color-fg-30);
-    text-decoration: line-through;
 }
 
 .body {

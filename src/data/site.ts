@@ -1,13 +1,14 @@
 export const siteUrl = "https://www.sjd.co";
-export const siteTitle = "Sam Davis - Web Developer";
-export const siteDescription = "Passionate and experienced web developer from Sydney, Australia";
+export const siteTitle = "Sam Davis - Software Engineer";
+export const siteDescription =
+    "Software engineer in Sydney, Australia, building apps and open source tools";
 
 export const profile = {
     name: "Sam Davis",
     subtitle: "Sydney based software engineer",
 };
 
-// Which home page sections are shown.
+// Which home page sections are shown. Jobs and skills are for when job hunting; off otherwise.
 export const features = {
     projects: true,
     repos: true,
