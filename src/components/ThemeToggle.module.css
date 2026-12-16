@@ -19,7 +19,7 @@
     position: absolute;
     width: 1.5rem;
     height: 1.5rem;
-    fill: var(--color-purple);
+    fill: var(--color-accent);
     transition:
         transform 200ms,
         opacity 200ms;

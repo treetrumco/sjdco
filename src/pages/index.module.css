@@ -20,7 +20,7 @@
 }
 
 .name {
-    color: var(--color-purple);
+    color: var(--color-accent);
     font-size: var(--text-4xl);
     line-height: var(--text-4xl-leading);
     font-weight: 700;

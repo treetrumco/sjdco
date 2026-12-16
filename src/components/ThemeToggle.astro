@@ -21,7 +21,7 @@ import styles from "./ThemeToggle.module.css";
         const dark = document.documentElement.classList.toggle("dark");
         document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute("content", dark ? "#1A0033" : "#FFFFFF");
+            ?.setAttribute("content", dark ? "#0F0E14" : "#FFFFFF");
         try {
             localStorage.setItem("theme", dark ? "dark" : "light");
         } catch {

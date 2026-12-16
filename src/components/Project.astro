@@ -16,35 +16,19 @@ const Link = url ? "a" : "span";
 const linkProps = url ? { href: url, target: "_blank", rel: "noopener" } : {};
 ---
 
-<div class:list={[entry.entry, styles.card]}>
+<div class:list={[entry.entry, styles.card, url && styles.linked]}>
     <div class={entry.aside}>
         {icon && (
-            <Link
-                class={styles.iconWrap}
-                {...linkProps}
-                aria-label={url ? `View ${title}` : undefined}
-            >
-                <Image
-                    class:list={[styles.icon, styles.iconGlow]}
-                    src={icon}
-                    width={56}
-                    height={56}
-                    densities={[1, 2]}
-                    loading="eager"
-                    alt=""
-                    aria-hidden="true"
-                />
-                <Image
-                    class={styles.icon}
-                    src={icon}
-                    width={56}
-                    height={56}
-                    densities={[1, 2]}
-                    loading="eager"
-                    fetchpriority="high"
-                    alt=""
-                />
-            </Link>
+            <Image
+                class={styles.icon}
+                src={icon}
+                width={56}
+                height={56}
+                densities={[1, 2]}
+                loading="eager"
+                fetchpriority="high"
+                alt=""
+            />
         )}
     </div>
     <div class={entry.details}>
