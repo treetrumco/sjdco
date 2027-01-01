@@ -17,7 +17,7 @@
     "node": "26"
   },
   "dependencies": {
-    "astro": "7.5.6",
+    "astro": "7.5.7",
     "sharp": "0.35.6"
   },
   "devDependencies": {
